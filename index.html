@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>開啟 App</title>
+<style>
+  body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:90vh;margin:0;padding:24px;text-align:center}
+  p{color:#666;font-size:17px;line-height:1.6}
+  a#go{display:block;background:#03c75a;color:#fff;font-size:22px;font-weight:700;text-decoration:none;padding:20px 32px;border-radius:16px;margin-top:16px}
+</style>
+</head>
+<body>
+<p id="msg">正在開啟 App…<br>如果沒有自動跳轉，點下面按鈕</p>
+<a id="go" href="#">開啟 App</a>
+<script>
+(function(){
+  var params = new URLSearchParams(location.search);
+  var to = params.get('to') || '';
+  var label = params.get('label') || '';
+  var btn = document.getElementById('go');
+  var msg = document.getElementById('msg');
+  var allowed = ['nmap://'];
+  var ok = allowed.some(function(p){ return to.indexOf(p) === 0; });
+  if (!ok) {
+    msg.textContent = '不支援的跳轉目標';
+    btn.style.display = 'none';
+    return;
+  }
+  btn.href = to;
+  btn.textContent = label || '開啟 App';
+  document.title = label || '開啟 App';
+  setTimeout(function(){ window.location.href = to; }, 400);
+})();
+</script>
+</body>
+</html>
